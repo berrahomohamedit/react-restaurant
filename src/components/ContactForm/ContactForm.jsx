@@ -59,6 +59,16 @@ function ContactForm() {
     e.preventDefault();
     setStatus('sending');
 
+    const message = `
+Order Details:
+- Name: ${formData.name}
+- Email: ${formData.email}
+- Phone: ${formData.phone}
+- Number of Guests: ${formData.guests}
+- Meal Type: ${formData.mealType}
+- Selected Meals: ${formData.selectedMeals.length > 0 ? formData.selectedMeals.join(', ') : 'None selected'}
+    `.trim();
+
     const templateParams = {
       name: formData.name,
       email: formData.email,
@@ -66,6 +76,7 @@ function ContactForm() {
       guests: formData.guests,
       mealType: formData.mealType,
       selectedMeals: formData.selectedMeals.join(', '),
+      message: message,
       to_email: 'zakarianassiri101@gmail.com',
     };
 
